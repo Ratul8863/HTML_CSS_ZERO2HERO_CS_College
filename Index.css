@@ -1,0 +1,204 @@
+/* Basic Reset and Variables */
+:root {
+    --bg-color: #181818;
+    --card-bg-color: #212121;
+    --text-color: #ffffff;
+    --secondary-text-color: #aaaaaa;
+    --border-color: #3d3d3d;
+    --hover-bg-color: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.youtube-logo {
+    height: 20px;
+    margin-left: 15px;
+}
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.search-container {
+    display: flex;
+    flex: 1;
+    max-width: 600px;
+    margin: 0 40px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    background-color: #121212;
+    color: var(--text-color);
+    border-radius: 20px 0 0 20px;
+    outline: none;
+}
+
+.search-button {
+    padding: 8px 15px;
+    background-color: #3d3d3d;
+    border: none;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+.search-button i {
+    color: var(--text-color);
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+}
+
+.user-actions i {
+    font-size: 20px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+.user-profile {
+    width: 30px;
+    height: 30px;
+    background-color: #008cff;
+    border-radius: 50%;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+/* Main Content and Sidebar */
+main {
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    padding: 20px;
+    position: sticky;
+    top: 60px; /* Adjust based on header height */
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar-menu li:hover, .sidebar-menu li.active {
+    background-color: var(--hover-bg-color);
+}
+
+.sidebar-menu li i {
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.categories span {
+    background-color: var(--card-bg-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Ensures a 16:9 aspect ratio for videos */
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.video-info {
+    display: flex;
+    gap: 10px;
+}
+
+.channel-profile {
+    width: 36px;
+    height: 36px;
+    background-color: #666;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.video-text h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.channel-name, .views-time {
+    font-size: 14px;
+    color: var(--secondary-text-color);
+}
